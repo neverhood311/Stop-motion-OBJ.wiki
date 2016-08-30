@@ -6,6 +6,7 @@ Wishlist items made a reality:
   * I found out that rigid body physics actually works. In "Rigid Body Collisions" set Shape to 'Mesh' and Source to 'Base'.
 
 Here's a wishlist for the future (in this order):
+* **Smooth Shading**. Right now, if you want to enable smooth shading on your mesh sequence, you'd need to do it for each individual frame. I'd like to add a button (not sure where it would live) that would automatically set the shading setting on all frames in the sequence.
 * **Orientation import options**. Allow the user to specify the forward and up axes _before_ importing the sequence.
 * **Animate the progression through the sequence**. It'd be cool to have the ability to animate the frame number for a sequence. This way, you could have the sequence play for a few frames, stop, then start up again later.
 * **One-click smooth/flat shading**. Change the shading mode of all frames with one click.
