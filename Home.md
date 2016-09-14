@@ -2,12 +2,12 @@ Welcome to the Stop-motion-OBJ wiki!
 
 Wishlist items made a reality:
 * **Undo/Redo support**. (8/12/2016)
-* **Physics**. Allow mesh sequences to work with physics. Currently they crash Blender. (8/12/2016)
+* **Physics**. (8/12/2016) Allow mesh sequences to work with physics. ~~Currently they crash Blender.~~ 
   * I found out that rigid body physics actually works. In "Rigid Body Collisions" set Shape to 'Mesh' and Source to 'Base'.
+* **Smooth Shading**. (9/14/2016) ~~Right now, if you want to enable smooth shading on your mesh sequence, you'd need to do it for each individual frame. I'd like to add a button (not sure where it would live) that would automatically set the shading setting on all frames in the sequence.~~ The button lives in the Mesh Sequence Settings panel for each sequence object.
 
 Here's a wishlist for the future (in order of how likely they are to be implemented):
 * **Reload Mesh Sequence**. If you've updated the mesh sequence in your other software, you should be able to re-load the mesh sequence into its mesh sequence object without having to reapply any materials, transformations, or animation that you've previously created.
-* **Smooth Shading**. Right now, if you want to enable smooth shading on your mesh sequence, you'd need to do it for each individual frame. I'd like to add a button (not sure where it would live) that would automatically set the shading setting on all frames in the sequence.
 * **Orientation import options**. Allow the user to specify the forward and up axes _before_ importing the sequence.
 * **Animate the progression through the sequence**. It'd be cool to have the ability to animate the frame number for a sequence. This way, you could have the sequence play for a few frames, stop, then start up again later.
 * **Low memory mode** (low speed): Currently, the addon needs to have all frames imported before running the animation. This means that all the meshes need to fit simultaneously in memory. It'd be nice to have a low-memory mode where each frame is imported as it is needed, and discarded when it is no longer needed. This would make playback **extremely** slow, so it would be really only be used at final render time.
