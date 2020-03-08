@@ -1,4 +1,5 @@
 # Stop motion OBJ 3.0
+Timeline: release Summer 2020
 ## MVP
 ### New Features
 * Streaming vs Cached sequences **[In progress]**
