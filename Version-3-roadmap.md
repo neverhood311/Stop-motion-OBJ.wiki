@@ -17,6 +17,7 @@ Timeline: release Summer 2020
 ### Bugs
 * Mesh Sequence panel shows up for objects which are not mesh sequences
 * Playback speed messes with mesh indexing
+* Baking the sequence while in Edit Mode cases the script to crash [#40](https://github.com/neverhood311/Stop-motion-OBJ/issues/40)
 
 ### Documentation
 * Update README with all version 3 changes
