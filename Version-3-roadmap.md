@@ -2,7 +2,7 @@
 Timeline: release Summer 2020
 ## MVP
 ### New Features
-* Streaming vs Cached sequences **[In progress]**
+* ~~Streaming vs Cached sequences~~ completed in [#41](https://github.com/neverhood311/Stop-motion-OBJ/pull/41)
 * Export to FBX
 * Animated playback progression
 * Move import settings into file import menu
@@ -13,6 +13,7 @@ Timeline: release Summer 2020
 * ~~Use bpy.props.CollectionProperty instead of string with delimiter~~ completed in [#38](https://github.com/neverhood311/Stop-motion-OBJ/pull/38)
 * ~~Remove the need to restart Blender after enabling the addon~~ completed in [#39](https://github.com/neverhood311/Stop-motion-OBJ/pull/39)
 * Consistent naming throughout code and UI
+* Break stop_motion_obj.py into multiple files
 
 ### Bugs
 * Mesh Sequence panel shows up for objects which are not mesh sequences
