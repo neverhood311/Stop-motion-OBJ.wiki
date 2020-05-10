@@ -16,9 +16,9 @@ Timeline: release Summer 2020
 * Break stop_motion_obj.py into multiple files
 
 ### Bugs
-* Mesh Sequence panel shows up for objects which are not mesh sequences
+* ~~Mesh Sequence panel shows up for objects which are not mesh sequences~~ fixed in [#44](https://github.com/neverhood311/Stop-motion-OBJ/pull/44)
 * Playback speed messes with mesh indexing
-* Baking the sequence while in Edit Mode cases the script to crash [#40](https://github.com/neverhood311/Stop-motion-OBJ/issues/40)
+* Baking the sequence while in Edit Mode cases the script to crash. See [issue #40](https://github.com/neverhood311/Stop-motion-OBJ/issues/40)
 
 ### Documentation
 * Update README with all version 3 changes
