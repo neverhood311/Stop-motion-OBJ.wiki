@@ -4,7 +4,8 @@ Timeline: release Summer 2020
 ### New Features
 * ~~Streaming vs Cached sequences~~ completed in [#41](https://github.com/neverhood311/Stop-motion-OBJ/pull/41)
 * Export to FBX
-* Animated playback progression
+   * This is in limbo until the Blender FBX exporter supports "Constant" keyframes. For now, we'll just add one or two more sequence baking strategies and let the user select which one they want
+* Animated playback progression [Do users really want this?]
 * ~~Move import settings into file import menu~~ completed in [#47](https://github.com/neverhood311/Stop-motion-OBJ/pull/47)
 * Backwards compatibility [back to which version?]
 
