@@ -1,4 +1,4 @@
-# Stop motion OBJ 3.0
+# Stop motion OBJ 2.1
 Timeline: release Summer 2020
 ## MVP
 ### New Features
