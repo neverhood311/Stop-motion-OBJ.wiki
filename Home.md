@@ -18,22 +18,23 @@ Once it’s finished loading, you’re done!
 ## Import a large/long sequence
 [TODO: a 15-second GIF of importing a streaming sequence]
 
-If your sequence is very long or the individual mesh files are very large, you may need to import a Streaming Sequence [TODO: link]. It’s not difficult but it requires a little more configuration:
+If your sequence is very long or the individual mesh files are very large, you may need to import a [Streaming Sequence](https://github.com/neverhood311/stop-motion-obj/wiki#streaming). It’s not difficult but it requires a little more configuration:
 1. Follow the first four steps found in the Quick Start instructions
 1. Set the Cache Mode to Streaming
 1. Click Select Folder and wait while the first frame of your sequence is loaded
 1. Find Object Properties > Mesh Settings
-1. Select a Cache Size [TODO: link] for your sequence (pick the largest number of meshes that will comfortably fit in memory)
+1. Select a [Cache Size}(https://github.com/neverhood311/stop-motion-obj/wiki#cache-size) for your sequence (pick the largest number of meshes that will comfortably fit in memory)
 
 Once you start playing the animation, Stop Motion OBJ will automatically load meshes as-needed and remove meshes from the cache to maintain the requested Cache Size. If the sequence has more frames than the scene, make sure to update the End frame.
 
 # Download & Install
-To download the latest version, go to [Releases](https://github.com/neverhood311/Stop-motion-OBJ/releases/latest) and download the latest version. To download, click Assets > Stop-motion-OBJ-v2.1.x.zip.
+To download the latest version, go to [Releases](https://github.com/neverhood311/Stop-motion-OBJ/releases) and download the latest version. If you want the latest production-ready version, search for the release with the "Latest Release" tag. Otherwise, simply choose the most recent pre-production release. To download, click Assets > Stop-motion-OBJ-v2.1.x.zip.
+
 See the official Blender instructions for installing a [3rd party add-on](https://docs.blender.org/manual/en/latest/editors/preferences/addons.html#rd-party-add-ons). You do not need to restart Blender after Stop Motion OBJ is installed.
 
 # Importing a mesh sequence
 ## Overview
-Stop Motion OBJ imports all files in a folder that match a given filename prefix. At a minimum, you must provide the path to the folder where the mesh files are contained (by navigating to it in the File Browser), and a common prefix for all of the mesh files in the sequence. Once you’ve navigated to the correct folder and provided a valid File Name Prefix [TODO: link], click Select Folder to import the sequence. Files are loaded in alphanumeric order and leading zeros are not necessary for correct file ordering.
+Stop Motion OBJ imports all files in a folder that match a given filename prefix. At a minimum, you must provide the path to the folder where the mesh files are contained (by navigating to it in the File Browser), and a common prefix for all of the mesh files in the sequence. Once you’ve navigated to the correct folder and provided a valid [File Name](https://github.com/neverhood311/stop-motion-obj/wiki#file-name) prefix , click Select Folder to import the sequence. Files are loaded in alphanumeric order and leading zeros are not necessary for correct file ordering.
 
 ## File Format
 Three file formats are supported: OBJ, STL, and PLY. Select the format of your sequence using the File Format drop-down menu. Format-specific import settings will appear for each format (see below).
@@ -48,7 +49,7 @@ Provide the common prefix for the names of all the files in your sequence. For e
 A Cached sequence means that all files in the sequence will be pre-loaded and stored in memory. The meshes will also be saved as part of the .blend file. Because all of the meshes are in memory, switching from one frame to the next is relatively fast and 24, 30, or 60fps playback is possible for simple meshes. However, if the combined size of the files in the sequence is very large, Blender may run out of memory and crash before the sequence is loaded. Stop Motion OBJ does not check to see whether the mesh sequence will actually fit within your RAM. If importing your sequence as Cached fails, or if you already know that it’s too large to fit in RAM, try Streaming mode (see below).
 
 ### Streaming
-A Streaming sequence will pre-load only the first mesh in the sequence. Subsequent meshes in the sequence will be loaded only as-needed. You can adjust the sequence Cache Size [TODO: link?] to keep more than one mesh in memory. Once the cache is full, meshes are removed from the cache to make room for new meshes. This is especially useful if the meshes in your sequence are very large or the sequence is very long (or both).
+A Streaming sequence will pre-load only the first mesh in the sequence. Subsequent meshes in the sequence will be loaded only as-needed. You can adjust the sequence [Cache Size](https://github.com/neverhood311/stop-motion-obj/wiki#cache-size) to keep more than one mesh in memory. Once the cache is full, meshes are removed from the cache to make room for new meshes. This is especially useful if the meshes in your sequence are very large or the sequence is very long (or both).
 
 ### Material per Frame
 If Material per Frame is unchecked, the material from the first mesh is stored in the sequence, then copied to each of the remaining frames in the sequence. For example, if you import a sequence with no materials and would like to create a new material for the entire sequence, you should leave Material per Frame unchecked so that the material is applied to every mesh in the sequence.
@@ -84,10 +85,10 @@ Mode dictates how the sequence is played before and after the imported range of 
 * “Bounce” plays the sequence forwards then backwards in an endless loop.
 
 ### Speed
-This allows you to adjust the playback speed of the sequence. This is especially useful for importing a sequence at one FPS, then rendering it at a different FPS. For example, if you have 15FPS Kinect scan data, but want to render it at 30FPS, then set the Speed to 0.5 (input FPS ÷ target FPS [TODO: make sure the division symbol works in markdown!!]). Be aware that this doesn’t perform any interpolation; it’s either skipping frames or duplicating frames.
+This allows you to adjust the playback speed of the sequence. This is especially useful for importing a sequence at one FPS, then rendering it at a different FPS. For example, if you have 15FPS Kinect scan data, but want to render it at 30FPS, then set the Speed to 0.5 (input FPS ÷ target FPS). Be aware that this doesn’t perform any interpolation; it’s either skipping frames or duplicating frames.
 
 ## Streaming
-This section only applies to Streaming sequences [TODO: link to streaming sequences].
+This section only applies to [Streaming](https://github.com/neverhood311/stop-motion-obj/wiki#streaming) sequences.
 
 ### Cache Size
 The Cache Size (measured in number of meshes) dictates how many meshes should be stored in memory at any given time. If you advance to a frame that is not yet loaded, the mesh for that frame is loaded on the fly. However, if you switch to a frame that has already been cached, it will load more quickly. The Cache Size should be small enough that the entire cache can fit within your RAM. Be aware that it is your responsibility to ensure the Cache Size is not too large. Too large a Cache Size may still result in Blender running out of memory and crashing.
@@ -124,7 +125,7 @@ Because of an old design choice, if you delete a sequence object, only the curre
 The version of the addon that was used to create the currently-selected sequence. Down the road, this may be helpful for investigating backwards-compatibility bugs. Please include the Sequence Version in any issues you report.
 
 # Rendering
-When rendering a mesh sequence (especially a Streaming sequence [TODO: link to Streaming]), make sure to lock the interface during rendering: Render > Lock Interface. [TODO: screenshot] This prevents Blender from crashing during rendering (most of the time). Also make sure to render to still frames instead of directly to videos so that you don’t lose progress if Blender crashes.
+When rendering a mesh sequence (especially a [Streaming](https://github.com/neverhood311/stop-motion-obj/wiki#streaming) sequence), make sure to lock the interface during rendering: Render > Lock Interface. [TODO: screenshot] This prevents Blender from crashing during rendering (most of the time). Also make sure to render to still frames instead of directly to videos so that you don’t lose progress if Blender crashes.
 
 # Troubleshooting
 #### Blender sometimes crashes while rendering a scene with a mesh sequence
@@ -144,4 +145,4 @@ Make sure to use the Delete Sequence button to delete a mesh sequence. If you fo
 Try re-importing the mesh sequence and check the Material per Frame option.
 
 #### I’m having a problem with Stop Motion OBJ but I don’t see the solution here
-I’m really sorry about that. Take a look at the BlenderArtists thread [TODO: link to thread] and the open issues [TODO: link to repo issues] to see if others have had the same problem. If not, please file a bug on the repository.
+I’m really sorry about that. Take a look at the [BlenderArtists thread](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer) and the [open issues](https://github.com/neverhood311/Stop-motion-OBJ/issues) to see if others have had the same problem. If not, please file a bug on the repository.
