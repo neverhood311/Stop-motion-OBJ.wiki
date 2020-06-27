@@ -129,6 +129,9 @@ The version of the addon that was used to create the currently-selected sequence
 # Rendering
 When rendering a mesh sequence (especially a [Streaming](https://github.com/neverhood311/stop-motion-obj/wiki#streaming) sequence), make sure to lock the interface during rendering: Render > Lock Interface. [TODO: screenshot] This prevents Blender from crashing during rendering (most of the time). Also make sure to render to still frames instead of directly to videos so that you don’t lose progress if Blender crashes.
 
+# Known Issues
+[TODO: this section]
+
 # Troubleshooting
 #### Blender sometimes crashes while rendering a scene with a mesh sequence
 This is a known issue and can be reduced (if not eliminated) by locking the interface during rendering (Render > Lock Interface). Other Blender addons experience a similar issue: https://github.com/rlguy/Blender-FLIP-Fluids/wiki/Scene-Troubleshooting#blender-often-crashes-suddenly-or-does-not-apply-transforms-while-rendering
