@@ -1,6 +1,8 @@
 # Stop Motion OBJ Wiki
 ### version 2.1.0 (DRAFT)
 
+[TODO: links to each section]
+
 # Tutorial
 ## Quick Start
 [TODO: a 10-second GIF of importing a mesh sequence]
