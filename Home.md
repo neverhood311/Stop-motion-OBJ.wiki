@@ -58,6 +58,9 @@ If Material per Frame is unchecked, the material from the first mesh is stored i
 
 If Material per Frame is checked, each mesh in the sequence retains its own distinct material. For example, you would want to use this option if you have a sequence of photogrammetry scan data, since each mesh likely has its own unique texture and UVs.
 
+### Relative Paths
+[TODO]
+
 ## File Formats
 Select a file format from the drop-down menu. Each format has its own import settings which will be available based on the format you’ve selected. Stop Motion OBJ uses the built-in file importers that ship with Blender.
 
@@ -131,6 +134,7 @@ When rendering a mesh sequence (especially a [Streaming](https://github.com/neve
 
 # Known Issues
 [TODO: this section]
+[TODO: choosing Relative Paths before the first save, then moving the .blend file before the second save]
 
 # Troubleshooting
 #### Blender sometimes crashes while rendering a scene with a mesh sequence
