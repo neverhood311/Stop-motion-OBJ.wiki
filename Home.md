@@ -1,7 +1,7 @@
 # Stop Motion OBJ Wiki
 ### version 2.1.0 (DRAFT)
 
-[TODO: links to each section]
+[Tutorial](#tutorial) | [Download & Install](#download--install) | [Import a Sequence](#importing-a-mesh-sequence) | [Mesh Sequence Settings](#mesh-sequence-settings) | [Rendering](#rendering) | [Gallery](#gallery) | [Issues and Limitations](#issues-and-limitations) | [Troubleshooting](#troubleshooting) | 
 
 # Tutorial
 ## Quick Start
@@ -141,15 +141,23 @@ Because of an old design choice, if you delete a sequence object, only the curre
 The version of the addon that was used to create the currently-selected sequence. Down the road, this may be helpful for investigating backwards-compatibility bugs. Please include the Sequence Version in any issues you report.
 
 # Rendering
+Stop Motion OBJ is compatible with both Cycles and Eevee.
+
 When rendering a mesh sequence (especially a [Streaming](#streaming) sequence), make sure to lock the interface during rendering: Render > Lock Interface. This prevents Blender from crashing during rendering (most of the time). Also make sure to render to still frames instead of directly to videos so that you don’t lose progress if Blender crashes.
 
 Note: This is not required when rendering from the command-line.
 
 [[/images/SMO_render_lock_interface.png|Don't forget to lock the interface for rendering]]
 
-# Known Issues
+# Gallery
 [TODO: this section]
-[TODO: choosing Relative Paths before the first save, then moving the .blend file before the second save]
+
+# Issues and Limitations
+### No 3D motion blur
+Cycles motion blur depends on motion of objects between frames. With a mesh sequence, there is nothing in between frames; it's like a stop motion animation.
+
+### Relative paths quirk
+If you open a new instance of Blender, import a mesh sequence, and enable [Relative Paths](#relative-paths) BEFORE saving a .blend file, the paths will not be relative until the next time you save your .blend file. To work around this, either save a .blend file BEFORE importing a mesh sequence, or save your .blend file twice if you imported a mesh sequence before the first save.
 
 # Troubleshooting
 #### Blender sometimes crashes while rendering a scene with a mesh sequence
@@ -167,6 +175,9 @@ Make sure to use the Delete Sequence button to delete a mesh sequence. If you fo
 
 #### My materials are permanently messed up when I start the animation
 Try re-importing the mesh sequence and check the Material per Frame option.
+
+#### My mesh sequence doesn't work with physics
+Physics in mesh sequences is not officially supported. That being said, there is a workaround to treat your mesh sequence as a rigid body. To do this, select your sequence and enable Rigid Body physics. Set the Type to "Passive". Under Collisions, set the Shape to "Mesh" and set the Source to "Base". The mesh sequence will not be affected by physics, both other objects will be able to collide with it.
 
 #### I’m having a problem with Stop Motion OBJ but I don’t see the solution here
 I’m really sorry about that. Take a look at the [BlenderArtists thread](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer) and the [open issues](https://github.com/neverhood311/Stop-motion-OBJ/issues) to see if others have had the same problem. If not, please file a bug on the repository.
