@@ -5,7 +5,7 @@
 
 # Tutorial
 ## Quick Start
-[TODO: a 10-second GIF of importing a mesh sequence]
+<img src="images/cached_import_s2g_octree.gif" title="Quick Cached Sequence import">
 
 Importing a mesh sequence is easy:
 1. Click File > Import > Mesh Sequence
@@ -18,7 +18,7 @@ Importing a mesh sequence is easy:
 Once it’s finished loading, you’re done!
 
 ## Import a large/long sequence
-[TODO: a 15-second GIF of importing a streaming sequence]
+<img src="images/streaming_import_s2g_octree.gif" title="Quick Streaming Sequence import">
 
 If your sequence is very long or the individual mesh files are very large, you may need to import a [Streaming Sequence](#streaming). It’s not difficult but it requires a little more configuration:
 1. Follow the first four steps found in the Quick Start instructions
