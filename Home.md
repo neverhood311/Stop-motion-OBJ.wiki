@@ -1,7 +1,7 @@
 # Stop Motion OBJ Wiki
-### version 2.1.0 (DRAFT)
+### version 2.1.0
 
-[Tutorial](#tutorial) | [Download & Install](#download--install) | [Import a Sequence](#importing-a-mesh-sequence) | [Mesh Sequence Settings](#mesh-sequence-settings) | [Rendering](#rendering) | [Gallery](#gallery) | [Issues and Limitations](#issues-and-limitations) | [Troubleshooting](#troubleshooting) | 
+[Tutorial](#tutorial) | [Download & Install](#download--install) | [Import a Sequence](#importing-a-mesh-sequence) | [Mesh Sequence Settings](#mesh-sequence-settings) | [Rendering](#rendering) | [Gallery](#gallery) | [Issues and Limitations](#issues-and-limitations) | [Troubleshooting](#troubleshooting) | [How to Support](#how-to-support)
 
 # Tutorial
 ## Quick Start
@@ -171,24 +171,36 @@ If you open a new instance of Blender, import a mesh sequence, and enable [Relat
 It is possible to duplicate a mesh sequence using the standard Blender operator (Shift + D). However, the duplicated sequence will not duplicate the meshes of the original; they share the same mesh data. Therefore, if you [deep delete](#delete-sequence) one sequence, the duplicate will also be deleted. Likewise, if you edit the vertices of a mesh in one sequence, the same change will appear in the duplicated sequence.
 
 # Troubleshooting
-#### Blender sometimes crashes while rendering a scene with a mesh sequence
+### Blender sometimes crashes while rendering a scene with a mesh sequence
 This is a known issue and can be reduced (if not eliminated) by locking the interface during rendering (Render > Lock Interface). Other Blender addons experience a similar issue: https://github.com/rlguy/Blender-FLIP-Fluids/wiki/Scene-Troubleshooting#blender-often-crashes-suddenly-or-does-not-apply-transforms-while-rendering
 
-#### Exporting to Alembic and/or FBX doesn’t work
+### Exporting to Alembic and/or FBX doesn’t work
 Mesh sequence exporting is not officially supported. However, some users have had luck exporting to Alembic. See this [BlenderArtists message](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer/670105/87) that describes the workaround.
 Exporting to FBX has been requested many times. I’ve tried many things to get this working, with no luck so far. Once Unity supports [FBX files with constant interpolation](https://answers.unity.com/questions/1733588/can-i-import-fbx-with-constant-step-interpolation.html), we might be able to get this working finally.
 
-#### My streaming sequence is frozen and not loading new meshes
+### My streaming sequence is frozen and not loading new meshes
 Make sure that the [Stream During Playback](#stream-during-playback) checkbox is checked.
 
-#### I deleted a large mesh sequence but my .blend file is still huge
+### I deleted a large mesh sequence but my .blend file is still huge
 Make sure to use the [Delete Sequence](#delete-sequence) button to delete a mesh sequence. If you forgot to do that, just save your .blend file, then close and reopen Blender. Once you reopen your .blend file, Stop Motion OBJ should clean up the extra data.
 
-#### My materials are permanently messed up when I start the animation
+### My materials are permanently messed up when I start the animation
 Try re-importing the mesh sequence and check the [Material per Frame](#material-per-frame) option.
 
-#### My mesh sequence doesn't work with physics
+### My mesh sequence doesn't work with physics
 Physics in mesh sequences is not officially supported. That being said, there is a workaround to treat your mesh sequence as a rigid body. To do this, select your sequence and enable Rigid Body physics. Set the Type to "Passive". Under Collisions, set the Shape to "Mesh" and set the Source to "Base". The mesh sequence will not be affected by physics, both other objects will be able to collide with it.
 
-#### I’m having a problem with Stop Motion OBJ but I don’t see the solution here
+### I’m having a problem with Stop Motion OBJ but I don’t see the solution here
 I’m really sorry about that. Take a look at the [BlenderArtists thread](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer) and the [open issues](https://github.com/neverhood311/Stop-motion-OBJ/issues) to see if others have had the same problem. If not, please file a bug on the repository or message me on BlenderArtists.
+
+### The reported memory usage is much larger than my entire mesh sequence
+This is expected. In order to support Undo/Redo functionality, Blender maintains old versions of your scene in memory so that you can revert to them if you decide to undo an action. In the case of large mesh sequences, the undo history can fill up quickly. If Blender crashes, try adjusting the [undo memory limit](https://docs.blender.org/manual/en/latest/editors/preferences/system.html#memory-limits).
+
+# How to Support
+Stop Motion OBJ wouldn’t be possible without your help. If you find this add-on helpful, please consider donating to support further development. Everything helps.
+
+- [PayPal](https://www.paypal.com/justinj)
+- [Ko-fi](https://ko-fi.com/stopmotionobj) (buy me a coffee)
+- Bitcoin: 16Bbv5jmKJ2T3dqw2rbaiL6vsoZvyNvaU1
+- Post your results to social media and tag with [#stopmotionobj](https://twitter.com/search?q=%23stopmotionobj&src=typed_query)
+- Report bugs on the [issues](https://github.com/neverhood311/Stop-motion-OBJ/issues) page or on the [BlenderArtists thread](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer/670105)
