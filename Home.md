@@ -1,5 +1,5 @@
 # Stop Motion OBJ Wiki
-### version 2.1.0
+### version 2.2.0
 
 [Tutorial](#tutorial) | [Download & Install](#download--install) | [Import a Sequence](#importing-a-mesh-sequence) | [Mesh Sequence Settings](#mesh-sequence-settings) | [Rendering](#rendering) | [Gallery](#gallery) | [Issues and Limitations](#issues-and-limitations) | [Troubleshooting](#troubleshooting) | [How to Support](#how-to-support)
 
@@ -56,12 +56,12 @@ A Cached sequence means that all files in the sequence will be pre-loaded and st
 ### Streaming
 A Streaming sequence will pre-load only the first mesh in the sequence. Subsequent meshes in the sequence will be loaded only as-needed. You can adjust the sequence [Cache Size](#cache-size) to keep more than one mesh in memory. Once the cache is full, meshes are removed from the cache to make room for new meshes. This is especially useful if the meshes in your sequence are very large or the sequence is very long (or both).
 
-### Material per Frame
+## Material per Frame
 If Material per Frame is unchecked, the material from the first mesh is stored in the sequence, then copied to each of the remaining frames in the sequence. For example, if you import a sequence with no materials and would like to create a new material for the entire sequence, you should leave Material per Frame unchecked so that the material is applied to every mesh in the sequence.
 
 If Material per Frame is checked, each mesh in the sequence retains its own distinct material. For example, you would want to use this option if you have a sequence of photogrammetry scan data, since each mesh likely has its own unique texture and UVs.
 
-### Relative Paths
+## Relative Paths
 Make mesh sequence file paths relative to the .blend file. This is especially important for [Streaming sequences](#streaming) since the meshes are loaded on the fly. For [Cached sequences](#cached), this is only relevant if you plan on using the [Reload Sequence](#reload-from-disk) operator.
 
 ## File Formats
