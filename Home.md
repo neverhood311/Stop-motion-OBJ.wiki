@@ -5,7 +5,7 @@
 
 # Tutorial
 ## Quick Start
-<img src="images/cached_import_s2g_octree.gif" title="Quick Cached Sequence import">
+<img src="images/wiki_2_3/cached_import_s2g_octree.gif" title="Quick Cached Sequence import">
 
 Importing a mesh sequence is easy:
 1. Click File > Import > Mesh Sequence
@@ -18,7 +18,7 @@ Importing a mesh sequence is easy:
 Once it’s finished loading, you’re done!
 
 ## Import a large/long sequence
-<img src="images/streaming_import_s2g_octree.gif" title="Quick Streaming Sequence import">
+<img src="images/wiki_2_3/streaming_import_s2g_octree.gif" title="Quick Streaming Sequence import">
 
 If your sequence is very long or the individual mesh files are very large, you may need to import a [Streaming Sequence](#streaming). It’s not difficult but it requires a little more configuration:
 1. Follow the first four steps found in the Quick Start instructions
@@ -30,8 +30,11 @@ If your sequence is very long or the individual mesh files are very large, you m
 Once you start playing the animation, Stop Motion OBJ will automatically load meshes as-needed and remove meshes from the cache to maintain the requested Cache Size. If the sequence has more frames than the scene, make sure to update the End frame.
 
 # What's new in 2.3.0
-TODO jjensen: what's new in 2.3.0
-(fast OBJ, PLY, and STL import. Keyframed sequences. Manual sequence creation, batch shading for streaming sequences, mesh auto-export, multiple sequence import)
+ - Fast sequence loading using Blender's new optimized OBJ, PLY, and STL importers
+ - [Keyframe-based](#keyframed-sequences) mesh sequence playback
+ - [Manual](#creating-a-mesh-sequence-manually) stop motion sequence creation
+ - [Multiple sequence importing](#import-multiple-sequences-at-once)
+ - [Mesh auto-export](#auto-export) for mesh sequence cleanup and export
 
 # Version Compatibility
 Version 2.3.x is compatible with Blender 4.0 and later. It most likely will not work with older versions of Blender.
@@ -51,7 +54,7 @@ See the official Blender instructions for installing a [3rd party add-on](https:
 
 # Importing a mesh sequence
 
-<img src="images/SMO_import_settings.PNG" title="Import Settings" width="281" height="483">
+<img src="images/wiki_2_3/SMO_import_settings.PNG" title="Import Settings" width="281" height="483">
 
 ## Overview
 Stop Motion OBJ imports all files in a folder that match a given filename prefix. At a minimum, you must provide the path to the folder where the mesh files are contained (by navigating to it in the File Browser), and a common prefix for all of the mesh files in the sequence. Once you’ve navigated to the correct folder and provided a valid [File Name](#file-name) prefix , click Select Folder to import the sequence. Files are loaded in alphanumeric order and leading zeros are not necessary for correct file ordering.
@@ -64,7 +67,6 @@ Pre-orient the sequence by changing the Forward and Up axes. This does not trans
 ## File Name
 Provide the common prefix for the names of all the files in your sequence. For example, if your files are called “Frame0001.obj”, “Frame0002.obj”, and “Frame0003.obj”, then a File Name Prefix of “Frame”, “Fr”, or even “F” would be enough to match these files. However, if there were another file in the folder called “French.obj” and you don’t want to include it in the sequence, you must provide at least “Fra” as the File Name Prefix to exclude it.
 
-TODO jjensen: importing multiple sequences at once
 ## Import multiple sequences at once
 Since the release of v2.2.0, it is possible to import multiple mesh sequences at once. Once imported, these sequences are treated as separate objects and must be configured individually. Note that each sequence in a multi-import must have the same file type.
 
@@ -95,7 +97,7 @@ C:/mesh_sequences
                 ...
                 - frame49.obj
 ```
-To import all three sequences at once, start the import process like usual by going to File > Import > Mesh Sequence. In the file navigation window, navigate to the folder that is a common ancestor of all sequences. In this example, that folder would be `C:/mesh_sequences`. In the File Name box, type in a semicolon-separated list of the file name prefixes for each mesh sequence you want to import. The file name prefix mush also include the path from the current folder to the files in the sequence. In this example, you’d type `sequence1/frame;sequence2/2a/frame;sequence2/2b/frame`. Make sure the correct file format is selected (defaults to OBJ), choose your Cache Mode [TODO jjensen: wiki link], then click Select Folder to start the import process. When the process is complete, you should have one mesh sequence object for each sequence you listed.
+To import all three sequences at once, start the import process like usual by going to File > Import > Mesh Sequence. In the file navigation window, navigate to the folder that is a common ancestor of all sequences. In this example, that folder would be `C:/mesh_sequences`. In the File Name box, type in a semicolon-separated list of the file name prefixes for each mesh sequence you want to import. The file name prefix mush also include the path from the current folder to the files in the sequence. In this example, you’d type `sequence1/frame;sequence2/2a/frame;sequence2/2b/frame`. Make sure the correct file format is selected (defaults to OBJ), choose your [Cache Mode](#cache-mode), then click Select Folder to start the import process. When the process is complete, you should have one mesh sequence object for each sequence you listed.
 
 One more example: Let’s say you have two sequences but their files are all in the same folder, like this:
 ```
@@ -146,7 +148,7 @@ The built-in PLY importer offers no PLY-specific import settings so none are inc
 ### X3D/WRL/VRML2
 X3D and WRL (VRML2) sequences are possible, but only by using a third-party addon. As of Blender 4.1.0, native support for X3D and WRL (VRML2) has been removed. However, you can download a [user-maintained version](https://extensions.blender.org/add-ons/web3d-x3d-vrml2-format/) of the x3d importer/exporter. If this specific addon is installed, Stop Motion OBJ will recognize and properly load sequences with it.
 
-TODO jjensen
+# Creating a Mesh Sequence manually
 TODO jjensen: creating a mesh sequence from scratch
 
 # Mesh Sequence Settings
@@ -154,11 +156,11 @@ Once your mesh sequence is loaded, you can adjust many settings related to playb
 
 Mesh sequence settings for a Cached Sequence:
 
-<img src="images/SMO_cached_sequence_settings.PNG" title="Cached Mesh Sequence Settings" width="268" height="296">
+<img src="images/wiki_2_3/SMO_cached_sequence_settings.PNG" title="Cached Mesh Sequence Settings" width="214" height="518">
 
 Mesh sequence settings for a Streaming Sequence:
 
-<img src="images/SMO_streaming_sequence_settings.PNG" title="Streaming Mesh Sequence Settings" width="271" height="304">
+<img src="images/wiki_2_3/SMO_streaming_sequence_settings.PNG" title="Streaming Mesh Sequence Settings" width="268" height="546">
 
 ## Playback
 ### Start Frame
@@ -170,15 +172,23 @@ Mode dictates how the sequence is played before and after the imported range of 
 * “Extend” freezes the first and last frames of the mesh sequence.
 * “Repeat” plays the sequence in an endless loop.
 * “Bounce” plays the sequence forwards then backwards in an endless loop.
-* "Keyframe" TODO jjensen: keyframe mode
+* "[Keyframe](#keyframed-sequences)" advances the sequence using keyframes.
 
 ### Keyframed sequences
-TODO jjensen
+Keyframed sequences allow you to arbitrarily control which mesh is displayed on any given frame. The mesh index is controlled by the `Active Mesh` parameter. Changing the value in this field will let you select which mesh is visible. You may add keyframes to the value of this field, like any other number field in Blender, by hovering over the field and pressing `I` on the keyboard or by right-clicking on the field and selecting `Insert Keyframe`. For more information, see [Editing Keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/editing.html).
+
+The indices for the Active Mesh are 1-based, meaning that the first mesh has an index of 1, the second has an index of 2, etc.
+
+<img src="images/wiki_2_3/SMO_keyframe_settings.png" width="277" height="133">
+
+You may also edit the interpolation of the `Active Mesh` field using animation curves. When at least one keyframe is set on this field, the Active Mesh curve will appear in Blender's Graph Editor view when the mesh sequence is selected. See [Editing F-Curves](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/editing.html)
+
+<img src="images/wiki_2_3/SMO_keyframe_active_mesh_curve.png" width="560" height="320">
 
 ### Speed
 This allows you to adjust the playback speed of the sequence. This is especially useful for importing a sequence at one FPS, then rendering it at a different FPS. For example, if you have 15FPS Kinect scan data, but want to render it at 30FPS, then set the Speed to 0.5 (input FPS ÷ target FPS). Note that this doesn’t perform any interpolation; it’s either skipping frames or duplicating frames.
 
-## Streaming
+## Streaming Settings
 This section only applies to [Streaming](#streaming) sequences.
 
 ### Cache Size
@@ -194,16 +204,13 @@ For example, if you have a sequence of 200 frames, but only need 24 frames to se
 Note that this feature is disabled during rendering so that your final render includes the full mesh sequence.
 
 ### Auto-Export
-TODO jjensen
-(disable auto-export when not in use since it can be slow)
-(best practice is to save exported meshes to a new folder. I'm not responsible for overwritten and/or lost data)
+You may import a mesh sequence with the purpose of modifying some or all of the frames, then exporting them back out to disk. When auto-export is enabled, the addon checks for changes made to the visible mesh and saves the updated mesh to disk if necessary. This check occurs whenever the frame number changes. Note that this operation can be slow, so make sure to disable it when not in use.
+
+Choose whether to overwrite the existing mesh sequence (which overwrites the original files), or pick a different location for the updated meshes to be saved. **IMPORTANT:** When `Overwrite Source` is enabled, your original files will be replaced with the updated ones. You alone are responsible for backing up your mesh sequence so that data loss does not occur.
 
 ## Advanced
 ### Shading
-By default, the Blender OBJ importer applies smooth shading to the mesh. Also, the STL and PLY importers apply flat shading to the mesh. The Smooth and Flat shading buttons set the shading mode for the entire sequence with one click.
-
-Note: Batch Shading is only available for Cached sequences.
-TODO jjensen: batch shading works for Streaming Sequences now
+By default, the Blender OBJ importer applies smooth shading to the mesh. Also, the STL and PLY importers apply flat shading to the mesh. The Smooth and Flat shading buttons set the shading mode for the entire sequence with one click. Note: As of v2.2.0, batch shading is supported for both Cached and Streaming sequences.
 
 ### Reload From Disk
 If you have imported a Cached sequence, then made changes to the underlying mesh files (for example, if you lengthened or shortened the sequence, or you made changes to any of the meshes), click this button to clear out the existing sequence and reload the entire sequence from disk.
@@ -219,9 +226,10 @@ Note: Mesh Sequence Baking is only available for [Cached Sequences](#cached).
 Because of an old design choice, if you delete a sequence object, only the currently-visible mesh will be deleted. The other cached meshes will remain in memory and in the .blend file, even after you save it. When you close and reopen your .blend file, Stop Motion OBJ will automatically detect and remove these remaining meshes. Click the Delete Sequence button If you would like to delete a sequence and clear out the cache immediately.
 
 ### Merge Duplicate Materials
-TODO jjensen 
+If each mesh in the sequence imports its own separate material file, but the materials from frame to frame are meant to be the same material, this feature identifies and removes duplicate materials, and applies one single copy of the material to each mesh in the sequence. Material names must be in the following format: `material_name.<number>` where each material has the same name, up to a period `.` (e.g. `mat.001` and `mat.002` would be merged but `mat001` and `mat002` would not be merged since they lack a separating period `.`)
 
-TODO jjensen: sequence information: file location, number of cached meshes, etc.
+### Sequence Metadata
+This section of the panel shows the location of the mesh sequence on disk and the number of meshes currently cached (for Streaming sequences).
 
 ### Sequence Version
 The version of the addon that was used to create the currently-selected sequence. Down the road, this may be helpful for investigating backwards-compatibility bugs. Please include the Sequence Version in any issues you report.
@@ -230,29 +238,40 @@ The version of the addon that was used to create the currently-selected sequence
 # Rendering
 Stop Motion OBJ is compatible with both the Cycles and Eevee renderers.
 
-When rendering a mesh sequence (especially a [Streaming](#streaming) sequence), make sure to lock the interface during rendering: Render > Lock Interface. This prevents Blender from crashing during rendering (most of the time). Also make sure to render to still frames instead of directly to videos so that you don’t lose progress if Blender crashes.
+### Rendering Caches Sequences
+No special care is usually requried to render an animation of a [Cached](#cached) sequence. Simply hit `Ctrl + F12` or click `Render > Render Animation`. If, for some reason, Blender crashes while rendering, try locking the interface before rendering: Render > Lock Interface. While not strictly requried, it is good practice to render to still frames instead of directly to videos so that you don’t lose progress if Blender crashes.
+
+<img src="images/wiki_2_3/SMO_render_lock_interface.png" title="Don't forget to lock the interface for rendering" width="226" height="186">
 
 ### Rendering Streaming Sequences
-TODO jjensen: new render manager for Streaming sequences (stop a render job by closing the render window or by pressing Escape while the render window is in focus)
+Blender's built-in Render Animation command is not suitable for rendering [Streaming](#streaming) sequences. You must use Stop Motion OBJ's `Render Mesh Sequence Animation` operator. This operator ensures that Blender properly loads and waits for each streamed frame of the sequence. If you try to render a Streaming sequence with the built-in command, the addon will most likely fail to load new frames and the sequence will appear frozen in the final animation. To ensure a successful render, first render a quick sequence of thumbnails (lower resolution, fewer samples) to check that the sequence is loading properly before committing to a final render.
 
-Note: This is not required when rendering from the command-line.
+This custom render operator works only when initiated from the Blender GUI. As of v2.3.0 of this addon, it is not possible to render Streaming sequences using the command-line.
 
-<img src="images/SMO_render_lock_interface.png" title="Don't forget to lock the interface for rendering" width="226" height="186">
+Note that this special operator is not required for rendering a single frame.
+
+<img src="images/wiki_2_3/SMO_render_sequence_animation.png" title="Use the custom mesh sequence render loop for streaming sequences" width="234" height="191">
+
+#### Cancel a Render job
+To cancel a render job, simply click the X button on the render window (not the main Blender window). If it opens a new render window and continues to render the next frame, try pressing `Esc`.
+
+For more background, see
+[https://projects.blender.org/blender/blender/issues/114641](https://projects.blender.org/blender/blender/issues/114641)
 
 # Gallery
 |||
 |--|--|
-|<img src="images/lee_perry_smith_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by Lee Perry Smith from [Infinite Realities, ltd](https://ir-ltd.net/) and [AEONX](https://aeonx.com/). This animation is composed of 223 frames, at an average of 300K triangles per frame. On disk, there is 13.8GB of mesh data and 2.18GB of (compressed) texture data. This sequence was imported as a Streaming sequence since it would be difficult to fit the entire sequence in memory.|
-|[<img src="images/mike_brondbjerg_s2g_neural_256.gif"/>](https://vimeo.com/264677943)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by Mike Brondbjerg. Each frame has a different texture map. Because GIFs tend to introduce color banding, please check out the [video on Vimeo](https://vimeo.com/264677943) for better quality.|
-|<img src="images/water_splash_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by [XC Engineering](https://www.xceng.com/en/). The fluid sim was created and meshed in [FLOW-3D](https://www.flow3d.com/).|
-|<img src="images/frank_dsouza_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by [Franklyn D'souza](https://twitter.com/franklynd/status/1231625663095934977). This fluid sim was created in Houdini, then exported as an .obj sequence.|
-|<img src="images/day_107_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Created by Justin Jensen (me) using [Fourveo](https://www.researchgate.net/publication/325426062_Fourveo_Integration_of_4D_Animation_into_Conventional_3D_Animation_Workflows). This is a visualization of 4D geometric shapes passing through 3D space.|
-|<img src="images/day_109_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Created by Justin Jensen (me) using [Fourveo](https://www.researchgate.net/publication/325426062_Fourveo_Integration_of_4D_Animation_into_Conventional_3D_Animation_Workflows). This is a visualization of 4D geometric shapes passing through 3D space.|
+|<img src="images/wiki_2_3/lee_perry_smith_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by Lee Perry Smith from [Infinite Realities, ltd](https://ir-ltd.net/) and [AEONX](https://aeonx.com/). This animation is composed of 223 frames, at an average of 300K triangles per frame. On disk, there is 13.8GB of mesh data and 2.18GB of (compressed) texture data. This sequence was imported as a Streaming sequence since it would be difficult to fit the entire sequence in memory.|
+|[<img src="images/wiki_2_3/mike_brondbjerg_s2g_neural_256.gif"/>](https://vimeo.com/264677943)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by Mike Brondbjerg. Each frame has a different texture map. Because GIFs tend to introduce color banding, please check out the [video on Vimeo](https://vimeo.com/264677943) for better quality.|
+|<img src="images/wiki_2_3/water_splash_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by [XC Engineering](https://www.xceng.com/en/). The fluid sim was created and meshed in [FLOW-3D](https://www.flow3d.com/).|
+|<img src="images/wiki_2_3/frank_dsouza_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by [Franklyn D'souza](https://twitter.com/franklynd/status/1231625663095934977). This fluid sim was created in Houdini, then exported as an .obj sequence.|
+|<img src="images/wiki_2_3/day_107_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Created by Justin Jensen (me) using [Fourveo](https://www.researchgate.net/publication/325426062_Fourveo_Integration_of_4D_Animation_into_Conventional_3D_Animation_Workflows). This is a visualization of 4D geometric shapes passing through 3D space.|
+|<img src="images/wiki_2_3/day_109_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Created by Justin Jensen (me) using [Fourveo](https://www.researchgate.net/publication/325426062_Fourveo_Integration_of_4D_Animation_into_Conventional_3D_Animation_Workflows). This is a visualization of 4D geometric shapes passing through 3D space.|
 
 
 # Issues and Limitations
-### Rendering Streaming Sequences
-Streaming sequences must be rendered using the new custom render operator (TODO jjensen: link to wiki). This operator is available only in the GUI, so it is not possible to render Streaming sequences via command line. If command-line rendering of Streaming sequences is more important to you than using the latest version of Blender, I suggest you use the old version of the addon (version 2.2.0 [TODO jjensen: link]), which supports Blender 3.6.
+### Rendering Streaming Sequences requires custom render loop
+Streaming sequences must be rendered using the new custom [render operator](#rendering-streaming-sequences). This operator is available only in the GUI, so it is not possible to render Streaming sequences via command line. If command-line rendering of Streaming sequences is more important to you than using the latest version of Blender, I suggest you use the old version of the addon ([version 2.2.0](https://github.com/neverhood311/Stop-motion-OBJ/releases/tag/v2.2.0)), which supports Blender 3.6.
 
 ### No motion blur
 Cycles motion blur depends on motion of objects between frames. With a mesh sequence, there is nothing in between frames; it's like a stop motion animation.
@@ -271,17 +290,17 @@ When using the auto-export feature, only one mesh sequence may be loaded for thi
 This is a known issue and can be reduced (if not eliminated) by locking the interface during rendering (Render > Lock Interface). Other Blender addons experience a similar issue: https://github.com/rlguy/Blender-FLIP-Fluids/wiki/Scene-Troubleshooting#blender-often-crashes-suddenly-or-does-not-apply-transforms-while-rendering
 
 ### While rendering, the same mesh appears multiple times, as if the sequence is frozen
-This is another known issue brought on by a change to the built-in OBJ importer introduced in Blender 3.3.0. This is more likely to occur when rendering a streaming sequence. Command-line rendering doesn't solve this issue.
+This is another known issue brought on by a change to the built-in OBJ importer introduced in Blender 3.3.0. This is more likely to occur when rendering a [Streaming](#streaming) sequence. You must render your sequence with Stop Motion OBJ's [custom render operator](#rendering-streaming-sequences). Command-line rendering doesn't solve this issue.
+
+### While editing, my streaming sequence is frozen and not loading new meshes
+Make sure that the [Stream During Playback](#stream-during-playback) checkbox is checked.
 
 ### Exporting to Alembic and/or FBX doesn’t work
 Mesh sequence exporting is not officially supported. However, some users have had luck exporting to Alembic. See this [BlenderArtists message](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer/670105/87) that describes the workaround.
 Exporting to FBX has been requested many times. I’ve tried many things to get this working, with no luck so far. Once Unity supports [FBX files with constant interpolation](https://answers.unity.com/questions/1733588/can-i-import-fbx-with-constant-step-interpolation.html), we might be able to get this working finally.
 
-### My streaming sequence is frozen and not loading new meshes
-Make sure that the [Stream During Playback](#stream-during-playback) checkbox is checked.
-
 ### Blender freezes when importing a mesh sequence
-TODO jjensen: (Blender removed the cursor progress indicator at some point. SMO is loading but no progress will show until it's fully loaded. If it's taking too long, try importing as a Streaming sequence)
+Don't worry, it's probably still importing. Blender removed the cursor progress indicator at some point between 3.6 and 4.0. Stop Motion OBJ is still loading your sequence but no progress will show until it's fully loaded. If it's taking too long, try importing as a [Streaming](#streaming) sequence instead.
 
 ### I deleted a large mesh sequence but my .blend file is still huge
 Make sure to use the [Delete Sequence](#delete-sequence) button to delete a mesh sequence. If you forgot to do that, just save your .blend file, then close and reopen Blender. Once you reopen your .blend file, Stop Motion OBJ should clean up the extra data.

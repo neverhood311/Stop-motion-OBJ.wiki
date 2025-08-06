@@ -1,0 +1,206 @@
+# Stop Motion OBJ Wiki
+### version 2.1.0 (for Blender 3.6)
+
+[Tutorial](#tutorial) | [Download & Install](#download--install) | [Import a Sequence](#importing-a-mesh-sequence) | [Mesh Sequence Settings](#mesh-sequence-settings) | [Rendering](#rendering) | [Gallery](#gallery) | [Issues and Limitations](#issues-and-limitations) | [Troubleshooting](#troubleshooting) | [How to Support](#how-to-support)
+
+# Tutorial
+## Quick Start
+<img src="images/wiki_2_1/cached_import_s2g_octree.gif" title="Quick Cached Sequence import">
+
+Importing a mesh sequence is easy:
+1. Click File > Import > Mesh Sequence
+1. Navigate to the folder where your mesh sequence is stored
+1. Select your file type and adjust your import settings
+1. In the File Name box, provide the first few letters of the name of one of your mesh files
+1. Leave the Cache Mode set to Cached
+1. Click Select Folder and wait while your sequence is loaded
+
+Once it’s finished loading, you’re done!
+
+## Import a large/long sequence
+<img src="images/wiki_2_1/streaming_import_s2g_octree.gif" title="Quick Streaming Sequence import">
+
+If your sequence is very long or the individual mesh files are very large, you may need to import a [Streaming Sequence](#streaming). It’s not difficult but it requires a little more configuration:
+1. Follow the first four steps found in the Quick Start instructions
+1. Set the Cache Mode to Streaming
+1. Click Select Folder and wait while the first frame of your sequence is loaded
+1. Find Object Properties > Mesh Settings
+1. Select a [Cache Size](#cache-size) for your sequence (pick the largest number of meshes that will comfortably fit in memory)
+
+Once you start playing the animation, Stop Motion OBJ will automatically load meshes as-needed and remove meshes from the cache to maintain the requested Cache Size. If the sequence has more frames than the scene, make sure to update the End frame.
+
+# Download & Install
+To download the latest version, go to [Releases](https://github.com/neverhood311/Stop-motion-OBJ/releases) and download the latest version. If you want the latest production-ready version, search for the release with the "Latest Release" tag. Otherwise, simply choose the most recent pre-production release. To download, click Assets > Stop-motion-OBJ-v2.1.x.zip. Double-check that you're downloading the release and not one of the source code .zip or tar.gz files.
+
+See the official Blender instructions for installing a [3rd party add-on](https://docs.blender.org/manual/en/latest/editors/preferences/addons.html#rd-party-add-ons). You do not need to restart Blender after Stop Motion OBJ is installed.
+
+# Importing a mesh sequence
+
+<img src="images/wiki_2_1/SMO_import_settings.PNG" title="Import Settings" width="281" height="483">
+
+## Overview
+Stop Motion OBJ imports all files in a folder that match a given filename prefix. At a minimum, you must provide the path to the folder where the mesh files are contained (by navigating to it in the File Browser), and a common prefix for all of the mesh files in the sequence. Once you’ve navigated to the correct folder and provided a valid [File Name](#file-name) prefix , click Select Folder to import the sequence. Files are loaded in alphanumeric order and leading zeros are not necessary for correct file ordering.
+
+## File Format
+Three file formats are supported: OBJ, STL, and PLY. Select the format of your sequence using the File Format drop-down menu. Format-specific import settings will appear for each format (see below).
+Transform
+Pre-orient the sequence by changing the Forward and Up axes. This does not transform the actual vertices, it just applies a rotation to the sequence object.
+
+## File Name
+Provide the common prefix for the names of all the files in your sequence. For example, if your files are called “Frame0001.obj”, “Frame0002.obj”, and “Frame0003.obj”, then a File Name Prefix of “Frame”, “Fr”, or even “F” would be enough to match these files. However, if there were another file in the folder called “French.obj” and you don’t want to include it in the sequence, you must provide at least “Fra” as the File Name Prefix to exclude it.
+
+## Cache Mode
+### Cached
+A Cached sequence means that all files in the sequence will be pre-loaded and stored in memory. The meshes will also be saved as part of the .blend file. Because all of the meshes are in memory, switching from one frame to the next is relatively fast and 24, 30, or 60fps playback is possible for simple meshes. However, if the combined size of the files in the sequence is very large, Blender may run out of memory and crash before the sequence is loaded. Stop Motion OBJ does not check to see whether the mesh sequence will actually fit within your RAM. If importing your sequence as Cached fails, or if you already know that it’s too large to fit in RAM, try Streaming mode (see below).
+
+### Streaming
+A Streaming sequence will pre-load only the first mesh in the sequence. Subsequent meshes in the sequence will be loaded only as-needed. You can adjust the sequence [Cache Size](#cache-size) to keep more than one mesh in memory. Once the cache is full, meshes are removed from the cache to make room for new meshes. This is especially useful if the meshes in your sequence are very large or the sequence is very long (or both).
+
+### Material per Frame
+If Material per Frame is unchecked, the material from the first mesh is stored in the sequence, then copied to each of the remaining frames in the sequence. For example, if you import a sequence with no materials and would like to create a new material for the entire sequence, you should leave Material per Frame unchecked so that the material is applied to every mesh in the sequence.
+
+If Material per Frame is checked, each mesh in the sequence retains its own distinct material. For example, you would want to use this option if you have a sequence of photogrammetry scan data, since each mesh likely has its own unique texture and UVs.
+
+### Relative Paths
+Make mesh sequence file paths relative to the .blend file. This is especially important for [Streaming sequences](#streaming) since the meshes are loaded on the fly. For [Cached sequences](#cached), this is only relevant if you plan on using the [Reload Sequence](#reload-from-disk) operator.
+
+## File Formats
+Select a file format from the drop-down menu. Each format has its own import settings which will be available based on the format you’ve selected. Stop Motion OBJ uses the built-in file importers that ship with Blender.
+
+### OBJ
+The Image Search, Smooth Groups, Lines, Clamp Size, and Poly Groups settings work exactly as they do in the built-in OBJ importer. See the [official documentation](https://docs.blender.org/manual/en/2.80/addons/io_scene_obj.html) for information about these features. By default, the Keep Vert Order option is selected.
+
+Some built-in OBJ import features have been disabled since they aren't compatible with the underlying design of Stop Motion OBJ. Specifically, Split by Object and Split by Group have been disabled since Stop Motion OBJ does not support multi-object sequences.
+
+### STL
+Scale, Scene Unit, and Facet Normals work exactly as they do in the built-in STL importer. See the [official documentation](https://docs.blender.org/manual/en/2.80/addons/io_mesh_stl.html) for information about these features.
+
+### PLY
+The built-in PLY importer offers no PLY-specific import settings so none are included in Stop Motion OBJ.
+
+# Mesh Sequence Settings
+Once your mesh sequence is loaded, you can adjust many settings related to playback, shading, and caching. These settings are found by selecting the mesh sequence, clicking on Object Properties, then opening the Mesh Sequence panel.
+
+Mesh sequence settings for a Cached Sequence:
+
+<img src="images/wiki_2_1/SMO_cached_sequence_settings.PNG" title="Cached Mesh Sequence Settings" width="268" height="296">
+
+Mesh sequence settings for a Streaming Sequence:
+
+<img src="images/wiki_2_1/SMO_streaming_sequence_settings.PNG" title="Streaming Mesh Sequence Settings" width="271" height="304">
+
+## Playback
+### Start Frame
+The frame on which to start the mesh sequence. For example, if you want your sequence to begin playing on frame 12, set Start Frame to 12.
+
+### Mode
+Mode dictates how the sequence is played before and after the imported range of frames. There are four modes to choose from:
+* “Blank” makes the object disappear before and after the sequence.
+* “Extend” freezes the first and last frames of the mesh sequence.
+* “Repeat” plays the sequence in an endless loop.
+* “Bounce” plays the sequence forwards then backwards in an endless loop.
+
+### Speed
+This allows you to adjust the playback speed of the sequence. This is especially useful for importing a sequence at one FPS, then rendering it at a different FPS. For example, if you have 15FPS Kinect scan data, but want to render it at 30FPS, then set the Speed to 0.5 (input FPS ÷ target FPS). Be aware that this doesn’t perform any interpolation; it’s either skipping frames or duplicating frames.
+
+## Streaming
+This section only applies to [Streaming](#streaming) sequences.
+
+### Cache Size
+The Cache Size (measured in number of meshes) dictates how many meshes should be stored in memory at any given time. If you advance to a frame that is not yet loaded, the mesh for that frame is loaded on the fly. However, if you switch to a frame that has already been cached, it will load more quickly. The Cache Size should be small enough that the entire cache can fit within your RAM. Be aware that it is your responsibility to ensure the Cache Size is not too large. Too large a Cache Size may still result in Blender running out of memory and crashing.
+Note: a Cache Size of 0 means that no meshes will be removed from the cache.
+
+### Stream During Playback
+When Stream During Playback is checked, new meshes will be loaded as soon as you advance to a frame with an un-cached mesh.
+
+If Stream During Playback is unchecked, Stop Motion OBJ will not load any new meshes into the cache and simply display the most recent mesh.
+
+For example, if you have a sequence of 200 frames, but only need 24 frames to set up your materials, lighting, etc., then set the Cache Size to 24, load the first 24 frames, then uncheck Stream Meshes During Playback. Now, it will smoothly display the meshes in your cache and not abruptly pause to load new meshes.
+Note that this feature is disabled during rendering so that your final render includes the full mesh sequence.
+
+## Advanced
+### Shading
+By default, the Blender OBJ importer applies smooth shading to the mesh. Also, the STL and PLY importers apply flat shading to the mesh. The Smooth and Flat shading buttons set the shading mode for the entire sequence with one click.
+
+Note: Batch Shading is only available for Cached sequences.
+
+### Reload From Disk
+If you have imported a Cached sequence, then made changes to the underlying mesh files (for example, if you lengthened or shortened the sequence, or you made changes to any of the meshes), click this button to clear out the existing sequence and reload the entire sequence from disk.
+
+Note: Reload From Disk is only available for Cached sequences. Besides, this functionality is implicitly part of Streaming sequences.
+
+### Bake Sequence
+The Bake Sequence operator applies all playback settings to the sequence and converts the sequence into a group of objects with visibility keyframes. Once a mesh sequence is baked, the sequence no longer relies on Stop Motion OBJ to switch between meshes. This allows you to render a mesh sequence on a render farm or share a .blend file with someone who does not have Stop Motion OBJ installed.
+
+Note: Mesh Sequence Baking is only available for [Cached Sequences](#cached).
+
+### Delete Sequence
+Because of an old design choice, if you delete a sequence object, only the currently-visible mesh will be deleted. The other cached meshes will remain in memory and in the .blend file, even after you save it. When you close and reopen your .blend file, Stop Motion OBJ will automatically detect and remove these remaining meshes. Click the Delete Sequence button If you would like to delete a sequence and clear out the cache immediately.
+
+### Sequence Version
+The version of the addon that was used to create the currently-selected sequence. Down the road, this may be helpful for investigating backwards-compatibility bugs. Please include the Sequence Version in any issues you report.
+
+# Rendering
+Stop Motion OBJ is compatible with both Cycles and Eevee.
+
+When rendering a mesh sequence (especially a [Streaming](#streaming) sequence), make sure to lock the interface during rendering: Render > Lock Interface. This prevents Blender from crashing during rendering (most of the time). Also make sure to render to still frames instead of directly to videos so that you don’t lose progress if Blender crashes.
+
+Note: This is not required when rendering from the command-line.
+
+<img src="images/wiki_2_1/SMO_render_lock_interface.png" title="Don't forget to lock the interface for rendering" width="226" height="186">
+
+# Gallery
+|||
+|--|--|
+|<img src="images/wiki_2_1/lee_perry_smith_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by Lee Perry Smith from [Infinite Realities, ltd](https://ir-ltd.net/) and [AEONX](https://aeonx.com/). This animation is composed of 223 frames, at an average of 300K triangles per frame. On disk, there is 13.8GB of mesh data and 2.18GB of (compressed) texture data. This sequence was imported as a Streaming sequence since it would be difficult to fit the entire sequence in memory.|
+|[<img src="images/wiki_2_1/mike_brondbjerg_s2g_neural_256.gif"/>](https://vimeo.com/264677943)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by Mike Brondbjerg. Each frame has a different texture map. Because GIFs tend to introduce color banding, please check out the [video on Vimeo](https://vimeo.com/264677943) for better quality.|
+|<img src="images/wiki_2_1/water_splash_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by [XC Engineering](https://www.xceng.com/en/). The fluid sim was created and meshed in [FLOW-3D](https://www.flow3d.com/).|
+|<img src="images/wiki_2_1/frank_dsouza_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Provided by [Franklyn D'souza](https://twitter.com/franklynd/status/1231625663095934977). This fluid sim was created in Houdini, then exported as an .obj sequence.|
+|<img src="images/wiki_2_1/day_107_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Created by Justin Jensen (me) using [Fourveo](https://www.researchgate.net/publication/325426062_Fourveo_Integration_of_4D_Animation_into_Conventional_3D_Animation_Workflows). This is a visualization of 4D geometric shapes passing through 3D space.|
+|<img src="images/wiki_2_1/day_109_256.gif"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Created by Justin Jensen (me) using [Fourveo](https://www.researchgate.net/publication/325426062_Fourveo_Integration_of_4D_Animation_into_Conventional_3D_Animation_Workflows). This is a visualization of 4D geometric shapes passing through 3D space.|
+
+
+# Issues and Limitations
+### No 3D motion blur
+Cycles motion blur depends on motion of objects between frames. With a mesh sequence, there is nothing in between frames; it's like a stop motion animation.
+
+### Relative paths before saving .blend
+If you open a new instance of Blender, import a mesh sequence, and enable [Relative Paths](#relative-paths) BEFORE saving a .blend file, the paths will not be relative until the next time you save your .blend file. To work around this, either save a .blend file BEFORE importing a mesh sequence, or save your .blend file twice in a row after importing a mesh sequence before.
+
+### Duplicating a sequence
+It is possible to duplicate a mesh sequence using the standard Blender operator (Shift + D). However, the duplicated sequence will not duplicate the meshes of the original; they share the same mesh data. Therefore, if you [deep delete](#delete-sequence) one sequence, the duplicate will also be deleted. Likewise, if you edit the vertices of a mesh in one sequence, the same change will appear in the duplicated sequence.
+
+# Troubleshooting
+### Blender sometimes crashes while rendering a scene with a mesh sequence
+This is a known issue and can be reduced (if not eliminated) by locking the interface during rendering (Render > Lock Interface). Other Blender addons experience a similar issue: https://github.com/rlguy/Blender-FLIP-Fluids/wiki/Scene-Troubleshooting#blender-often-crashes-suddenly-or-does-not-apply-transforms-while-rendering
+
+### Exporting to Alembic and/or FBX doesn’t work
+Mesh sequence exporting is not officially supported. However, some users have had luck exporting to Alembic. See this [BlenderArtists message](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer/670105/87) that describes the workaround.
+Exporting to FBX has been requested many times. I’ve tried many things to get this working, with no luck so far. Once Unity supports [FBX files with constant interpolation](https://answers.unity.com/questions/1733588/can-i-import-fbx-with-constant-step-interpolation.html), we might be able to get this working finally.
+
+### My streaming sequence is frozen and not loading new meshes
+Make sure that the [Stream During Playback](#stream-during-playback) checkbox is checked.
+
+### I deleted a large mesh sequence but my .blend file is still huge
+Make sure to use the [Delete Sequence](#delete-sequence) button to delete a mesh sequence. If you forgot to do that, just save your .blend file, then close and reopen Blender. Once you reopen your .blend file, Stop Motion OBJ should clean up the extra data.
+
+### My materials are permanently messed up when I start the animation
+Try re-importing the mesh sequence and check the [Material per Frame](#material-per-frame) option.
+
+### My mesh sequence doesn't work with physics
+Physics in mesh sequences is not officially supported. That being said, there is a workaround to treat your mesh sequence as a rigid body. To do this, select your sequence and enable Rigid Body physics. Set the Type to "Passive". Under Collisions, set the Shape to "Mesh" and set the Source to "Base". The mesh sequence will not be affected by physics, both other objects will be able to collide with it.
+
+### I’m having a problem with Stop Motion OBJ but I don’t see the solution here
+I’m really sorry about that. Take a look at the [BlenderArtists thread](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer) and the [open issues](https://github.com/neverhood311/Stop-motion-OBJ/issues) to see if others have had the same problem. If not, please file a bug on the repository or message me on BlenderArtists.
+
+### The reported memory usage is much larger than my entire mesh sequence
+This is expected. In order to support Undo/Redo functionality, Blender maintains old versions of your scene in memory so that you can revert to them if you decide to undo an action. In the case of large mesh sequences, the undo history can fill up quickly. If Blender crashes, try adjusting the [undo memory limit](https://docs.blender.org/manual/en/latest/editors/preferences/system.html#memory-limits).
+
+# How to Support
+Stop Motion OBJ wouldn’t be possible without your help. If you find this add-on helpful, please consider donating to support further development. Everything helps.
+
+- [PayPal](https://www.paypal.com/justinj)
+- [Ko-fi](https://ko-fi.com/stopmotionobj) (buy me a coffee)
+- Bitcoin: 16Bbv5jmKJ2T3dqw2rbaiL6vsoZvyNvaU1
+- Post your results to social media and tag with [#stopmotionobj](https://twitter.com/search?q=%23stopmotionobj&src=typed_query)
+- Report bugs on the [issues](https://github.com/neverhood311/Stop-motion-OBJ/issues) page or on the [BlenderArtists thread](https://blenderartists.org/t/stop-motion-obj-obj-stl-ply-sequence-importer/670105)
