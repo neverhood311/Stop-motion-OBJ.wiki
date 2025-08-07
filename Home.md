@@ -37,11 +37,11 @@ Once you start playing the animation, Stop Motion OBJ will automatically load me
  - [Mesh auto-export](#auto-export) for mesh sequence cleanup and export
 
 # Version Compatibility
-Version 2.3.x is compatible with Blender 4.0 and later. It most likely will not work with older versions of Blender.
+Version 2.3.0 is compatible with Blender 4.0 and later. It most likely will not work with older versions of Blender.
 
 For Blender 4.0+, download the latest release [here](https://github.com/neverhood311/Stop-motion-OBJ/releases/latest).
 
-For Blender 2.92-3.6.x, download [r2.2.0](https://github.com/neverhood311/Stop-motion-OBJ/releases/tag/v2.2.0) (no longer supported)
+For Blender 2.92-3.6.23, download [r2.2.0](https://github.com/neverhood311/Stop-motion-OBJ/releases/tag/v2.2.0) (no longer supported)
 
 For Blender 2.91 and earlier, download [r2.1.1](https://github.com/neverhood311/Stop-motion-OBJ/releases/tag/v2.1.1) (no longer supported)
 
@@ -149,7 +149,15 @@ The built-in PLY importer offers no PLY-specific import settings so none are inc
 X3D and WRL (VRML2) sequences are possible, but only by using a third-party addon. As of Blender 4.1.0, native support for X3D and WRL (VRML2) has been removed. However, you can download a [user-maintained version](https://extensions.blender.org/add-ons/web3d-x3d-vrml2-format/) of the x3d importer/exporter. If this specific addon is installed, Stop Motion OBJ will recognize and properly load sequences with it.
 
 # Creating a Mesh Sequence manually
-TODO jjensen: creating a mesh sequence from scratch
+In addition to importing mesh sequences, you may also create one within Blender manually. This is done by doing the following:
+
+1. Select or create a mesh object.
+1. Convert it to a mesh sequence. You can do this by either clicking `Object > Convert to Mesh Sequence` or by clicking `Object Settings > Stop Motion OBJ > Convert to Mesh Sequence`. Once it's been converted, it now behaves as a [Cached](#cached) sequence with one frame. The playback mode is set to [Keyframe](#keyframed-sequences) and there's a single keyframe set.
+1. To make the next mesh in the sequence, advance the frame number and click `Object Settings > Stop Motion OBJ > Advanced > Duplicate Mesh Frame`. Aternatively, you may use the keyboard shortcut `Ctrl + Shift + D`. This duplicates the current mesh and creates a keyframe at the current frame number.
+1. Modify the new mesh as needed.
+1. Repeat this process until the desired mesh sequence is created.
+
+Once created, you may use Blender's Graph Editor and/or Dopesheet to adjust the keyframes (see [Keyframed Sequences](#keyframed-sequences) for more info).
 
 # Mesh Sequence Settings
 Once your mesh sequence is loaded, you can adjust many settings related to playback, shading, and caching. These settings are found by selecting the mesh sequence, clicking on Object Properties, then opening the Mesh Sequence panel.
@@ -204,7 +212,7 @@ For example, if you have a sequence of 200 frames, but only need 24 frames to se
 Note that this feature is disabled during rendering so that your final render includes the full mesh sequence.
 
 ### Auto-Export
-You may import a mesh sequence with the purpose of modifying some or all of the frames, then exporting them back out to disk. When auto-export is enabled, the addon checks for changes made to the visible mesh and saves the updated mesh to disk if necessary. This check occurs whenever the frame number changes. Note that this operation can be slow, so make sure to disable it when not in use.
+You may import a mesh sequence with the purpose of modifying some or all of the frames, then exporting them back out to disk. When auto-export is enabled, the addon checks for changes made to the visible mesh and saves the updated mesh to disk if necessary. This check occurs whenever the frame number changes. Note that this operation can be slow, so make sure to disable it when not in use. Also note that the 3D view must be in either Object or Sculpt mode when you change the frame number. If you attempt to change the frame number while in Edit mode, the changes to the mesh will not be detected and the updated mesh will not be exported.
 
 Choose whether to overwrite the existing mesh sequence (which overwrites the original files), or pick a different location for the updated meshes to be saved. **IMPORTANT:** When `Overwrite Source` is enabled, your original files will be replaced with the updated ones. You alone are responsible for backing up your mesh sequence so that data loss does not occur.
 
